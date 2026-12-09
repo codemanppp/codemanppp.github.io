@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "created": "2026-12-09",
+  "title": "Pelican on a coastal path at sunset",
+  "tool": "Codex (OpenAI), direct SVG code authoring; exact underlying model version unconfirmed",
+  "process": "Website-directed scene redesign, using the original authored pelican/bicycle geometry with a new sea, beach, sunset and tracking-path composition. No image generation model, bitmap or outside artwork.",
+  "preserved_v1_files": [
+    "pelican-original.svg",
+    "pelican-animated.svg",
+    "pelican-test.svg"
+  ],
+  "canvas": {
+    "viewBox": "0 0 1600 1000",
+    "preserveAspectRatio": "xMidYMid slice",
+    "root_size": "100% x100%"
+  },
+  "scene": {
+    "sun_desktop": [
+      1120,
+      390,
+      88
+    ],
+    "sun_mobile": [
+      840,
+      500,
+      63.36
+    ],
+    "mobile_sun_description": "Setting half-disc visible above the sea horizon; sun and reflection shift together."
+  },
+  "actor_layout": {
+    "desktop": {
+      "transform": "translate(690 166) scale(1.04)",
+      "ground_contacts": [
+        [
+          981.2,
+          869.04
+        ],
+        [
+          1386.8,
+          869.04
+        ]
+      ]
+    },
+    "max_width_1400": {
+      "transform": "translate(800 450) scale(.6)",
+      "ground_contacts": [
+        [
+          968,
+          855.6
+        ],
+        [
+          1202,
+          855.6
+        ]
+      ],
+      "tyre_outer_contact_y": 858.0
+    },
+    "mobile_safe_note": "The actor is about294 world units wide, within a centred world crop about348 units wide for a320px by920px object.",
+    "max_width_1000": {
+      "transform": "translate(572 500.5) scale(.48)",
+      "ground_contacts": [
+        [
+          706.4,
+          824.98
+        ],
+        [
+          893.6,
+          824.98
+        ]
+      ],
+      "approximate_visible_bbox": [
+        653.6,
+        571.06,
+        945,
+        824.98
+      ],
+      "tyre_outer_contact_y": 826.9
+    }
+  },
+  "animation": "Original3.2s two-link pedalling loop; both feet and their pedal platforms share the same positions. Rotating spokes and a backward-moving path dash pattern provide tracking-shot motion; water ripple/glitter movement is subtle.",
+  "static_pose": {
+    "crank_radians": -0.35,
+    "animations_removed": true
+  },
+  "controls": {
+    "pause": "svgRoot.pauseAnimations(); add is-paused",
+    "resume": "svgRoot.unpauseAnimations(); remove is-paused",
+    "reduce_override": "Add motion-allowed for explicit playback under prefers-reduced-motion:reduce",
+    "layout_classes": [
+      "coast-actor",
+      "sun-shift",
+      "sun-disc",
+      "reflection-shift"
+    ]
+  },
+  "validation": {
+    "xml": "passed",
+    "duplicate_ids": 0,
+    "external_references": 0,
+    "embedded_rasters": 0,
+    "leg_geometry": "Original65 cycle samples used; static pose rechecked at96/104 segment lengths",
+    "visual_review": "Parent agent owns browser QA.",
+    "road_contacts": "Both centreline contact points and outer tyre bottoms remain strictly inside the coastal path at all three layouts.",
+    "mobile_crops": "Stacked actor safely inside centred320x920,390x920,800x1000 and1000x1000 crops.",
+    "foot_crank_alignment": "65 motion samples per side; each leg endpoint equals the foot/platform translation and the corresponding crank endpoint; cycle closure exact at formatted coordinates.",
+    "static_animation_elements": 0
+  },
+  "layout_revision": "After browser QA: medium actor moved right/down and scaled to.6; stacked/mobile actor breakpoint expanded from700 to1000px to avoid copy overlap at800x1000."
+}

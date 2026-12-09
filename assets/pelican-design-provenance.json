@@ -1,0 +1,37 @@
+{
+  "created": "2026-12-09",
+  "title": "Website-directed pelican bicycle illustration",
+  "tool": "Codex (OpenAI), code-assisted SVG authoring",
+  "exact_model_version": null,
+  "purpose": "A designed personal-homepage illustration; it is separate from the canonical short-prompt pelican sample.",
+  "authoring_process": [
+    "Direct SVG geometry was authored for the approved warm-white/navy/orange website direction.",
+    "pelican-original.svg preserves the first static website-directed composition.",
+    "pelican-animated.svg adds computed two-link leg poses, moving foot/platform pairs, crank motion and rotating spokes.",
+    "No image-generation model, external illustration, embedded bitmap or third-party asset was used.",
+    "The result is a documented design adaptation, not a scored or strictly one-shot model benchmark."
+  ],
+  "canvas": {
+    "viewBox": "0 0 960 720",
+    "background": "transparent"
+  },
+  "animation": {
+    "period_seconds": 3.2,
+    "pose_samples_per_cycle": 64,
+    "mechanism": "SMIL path and translation interpolation; wheel rotate animation",
+    "leg_geometry": "Upper segment 96 units and lower segment104; knees from two-link inverse kinematics. Foot and pedal platform translate together.",
+    "checks": "All sampled pedal positions reachable; both segment lengths invariant within1e-8 before formatting; cycle endpoints identical."
+  },
+  "controls": {
+    "pause": "svgRoot.pauseAnimations(); svgRoot.classList.add(\"is-paused\")",
+    "resume": "svgRoot.unpauseAnimations(); svgRoot.classList.remove(\"is-paused\")",
+    "reduced_motion": "SVG media query shows static poses/spokes when prefers-reduced-motion:reduce.",
+    "explicit_opt_in": "Add root class motion-allowed to show animated groups despite reduced-motion; remove it to restore the system preference."
+  },
+  "validation": {
+    "xml": "passed",
+    "external_references": 0,
+    "embedded_rasters": 0,
+    "browser_visual_review": "parent agent owns browser QA"
+  }
+}

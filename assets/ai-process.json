@@ -1,0 +1,71 @@
+{
+  "title": "Pelican riding a bicycle: an informal SVG coding exercise",
+  "created": "2026-12-09",
+  "ai_tool": "Codex (OpenAI)",
+  "model_version": null,
+  "model_version_note": "Exact underlying model version was not independently recorded; no model ranking or numerical benchmark score is claimed.",
+  "workflow": "A first prompt-only SVG was preserved. A separately directed illustration evolved into a complete coastal sunset scene. Original instrumental funk was composed and synthesised using Codex-assisted Python code.",
+  "classic_sample": {
+    "file": "pelican-test.svg",
+    "prompt": "Generate an SVG of a pelican riding a bicycle. Respond only with the complete SVG markup, without Markdown fences or commentary.",
+    "revision": "Initial returned SVG preserved without a redraw."
+  },
+  "website_design": {
+    "static_file": "pelican-coast-static.svg",
+    "animated_file": "pelican-coast-sunset.svg",
+    "brief_summary": "Sunshine, a sandy beach, a setting sun and a pelican cycling along a coastal path. Responsive tracking-shot composition with coordinated pedals, moving road markers and gentle waves.",
+    "details": "pelican-coast-provenance.json",
+    "validation": "Responsive layouts visually inspected at320,390,800,1024 and1440px. Scene pause confirmed with two byte-identical screenshots at a stable viewport; resumed scene changed pixels. Audio visitor-started playback and pause verified. Reduced-motion and controller error cases tested through a Node VM/mock harness."
+  },
+  "artifacts": [
+    {
+      "file": "pelican-test.svg",
+      "bytes": 8652,
+      "sha256": "93705544c8f11e25d5fb265a1bbb3901d2971666386190047f1033dd8fe1993e"
+    },
+    {
+      "file": "pelican-original.svg",
+      "bytes": 8134,
+      "sha256": "c2983fb68811322b4b5512606c5462de38c930768a0520f581f785f9dedb54dc"
+    },
+    {
+      "file": "pelican-animated.svg",
+      "bytes": 20473,
+      "sha256": "4f441e050a263bdbe0c7591e10140874295b9cf63c7bbf834420fcafd537e19d"
+    },
+    {
+      "file": "pelican-coast-static.svg",
+      "bytes": 20238,
+      "sha256": "66a0b240ba1b402d414447d47ba7080e3dd42d5e6673f2a85fae2a730e428d6d"
+    },
+    {
+      "file": "pelican-coast-sunset.svg",
+      "bytes": 37614,
+      "sha256": "8a4f3a5fdfaa9bedeef68b41f2b3d973c1e06e7daf6f4eb6f6c2ad98a79c5eff"
+    },
+    {
+      "file": "sunset-funk.mp3",
+      "bytes": 740007,
+      "sha256": "feefce9bb145f8fcb6eb84e54d5b8a7501b5191ee5e879ece0931eaa286277a0"
+    }
+  ],
+  "reference": "https://simonwillison.net/2025/Jun/6/six-months-in-llms/",
+  "website_design_v1": {
+    "static_file": "pelican-original.svg",
+    "animated_file": "pelican-animated.svg",
+    "brief_summary": "Recognisable white pelican with long bill and pouch, seated on an orange bicycle. Connect wing to handlebars and feet to pedals. Use a cream/navy/orange palette, restrained motion and lake-side accents.",
+    "animation": "3.2-second repeating SMIL animation with 65 inverse-kinematics samples, shared pedal/foot coordinates, and static reduced-motion poses.",
+    "revision_note": "An expanded design brief was used; this is a directed website illustration, not the one-prompt sample."
+  },
+  "music": {
+    "title": "Sunset Pedal",
+    "file": "sunset-funk.mp3",
+    "actual_method": "Original Codex-assisted composition and Python/NumPy sound synthesis. No dedicated music-generation service, recordings, samples or vocals.",
+    "tempo_bpm": 104,
+    "bars": 16,
+    "record": "sunset-funk-composition.json",
+    "source": "generate-sunset-funk.py",
+    "playback": "Visitor-initiated only; independent volume and pause controls.",
+    "source_note": "The public script uses an explicit --output-dir (default ./sunset-funk-output). The composition and synthesis reproduce the production WAV byte for byte."
+  }
+}

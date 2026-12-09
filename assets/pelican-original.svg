@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="720" viewBox="0 0 960 720" role="img" aria-labelledby="ps-title ps-desc">
+  <title id="ps-title">A pelican riding an orange bicycle</title>
+  <desc id="ps-desc">A white pelican with a long amber bill and throat pouch sits on the saddle of an orange bicycle. One wing reaches the handlebars. Both webbed feet follow the pedals, and the spokes turn in a gentle loop beside a few lake reeds. This is a website-directed Codex-assisted vector illustration.</desc>
+  <metadata>Website-directed SVG illustration, generated with Codex assistance on 2026-12-09. This artwork is a designed adaptation, not a scored or strictly one-shot benchmark result.</metadata>
+  <style>.is-paused *{animation-play-state:paused!important}</style>
+  <defs>
+    <g id="ps-spokes" stroke="#77918E" stroke-width="1.5" fill="none">
+      <path d="M 0 0 L 92 0"/><path d="M 0 0 L 74.43 54.08"/><path d="M 0 0 L 28.43 87.5"/><path d="M 0 0 L -28.43 87.5"/><path d="M 0 0 L -74.43 54.08"/><path d="M 0 0 L -92 0"/><path d="M 0 0 L -74.43 -54.08"/><path d="M 0 0 L -28.43 -87.5"/><path d="M 0 0 L 28.43 -87.5"/><path d="M 0 0 L 74.43 -54.08"/>
+      <path d="M 83 0 H 93" stroke="#D68048" stroke-width="3.3" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <!-- Sparse lake and ground marks. The canvas itself remains transparent. -->
+  <g fill="none" stroke="#9FBCB4" stroke-linecap="round">
+    <path d="M 96 630 Q 183 616 259 628 M 752 628 Q 804 618 858 627" stroke-width="2"/>
+    <path d="M 111 646 H 178 M 791 645 H 850" stroke-width="1.7" opacity=".65"/>
+    <path d="M 137 655 Q 133 633 124 622 M 137 655 Q 138 629 146 617 M 137 655 Q 145 641 155 635" stroke-width="2.5"/>
+    <path d="M 819 655 Q 813 639 809 635 M 819 655 Q 822 635 829 628" stroke-width="2.2"/>
+  </g>
+  <ellipse cx="475" cy="688" rx="281" ry="9" fill="#183B4B" opacity=".07"/>
+  <path d="M 148 678 H 822" stroke="#AFC5BD" stroke-width="2" stroke-dasharray="18 38" fill="none"/>
+  <!-- The far leg is behind the bicycle; the near leg will appear in front. -->
+  <g id="ps-far-leg"><path d="M 423 416 L 494.32 480.26 L 422 555" fill="none" stroke="#B56B40" stroke-width="5.2" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(422 555)"><path d="M -9 -3 Q -5 -9 1 -8 L 23 -2 L 17 2 L 29 6 L 14 7 L 3 5 L -9 6 Z" fill="#B56B40" stroke="#183B4B" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M 2 -3 L 20 1 M 3 1 L 19 5" fill="none" stroke="#183B4B" stroke-width="1.2" opacity=".65"/>
+      <path d="M -12 9 H 24" stroke="#183B4B" stroke-width="5" stroke-linecap="round"/></g></g>
+  <g transform="translate(280 570)">
+      <circle r="106" fill="none" stroke="#183B4B" stroke-width="8"/>
+      <circle r="94" fill="none" stroke="#8CA29F" stroke-width="2"/>
+      <use href="#ps-spokes"/>
+      <circle r="6" fill="#183B4B"/>
+    </g>
+  <g transform="translate(670 570)">
+      <circle r="106" fill="none" stroke="#183B4B" stroke-width="8"/>
+      <circle r="94" fill="none" stroke="#8CA29F" stroke-width="2"/>
+      <use href="#ps-spokes"/>
+      <circle r="6" fill="#183B4B"/>
+    </g>
+  <!-- A complete diamond frame, with orange tubes and a dark outline. -->
+  <path d="M 280 570 L 424 448 L 457 555 Z M 424 448 L 608 415 L 457 555 M 608 415 L 670 570" fill="none" stroke="#183B4B" stroke-width="11" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 280 570 L 424 448 L 457 555 Z M 424 448 L 608 415 L 457 555 M 608 415 L 670 570" fill="none" stroke="#D68048" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M 429 446 L 597 416" fill="none" stroke="#F0B887" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 424 448 L 410 428" fill="none" stroke="#183B4B" stroke-width="7" stroke-linecap="round"/>
+  <path d="M 381 428 Q 410 420 439 428 L 438 435 Q 407 440 381 435 Z" fill="#183B4B"/>
+  <path d="M 608 415 L 590 370 Q 610 348 638 362 L 648 373" fill="none" stroke="#183B4B" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M 638 362 L 648 373" stroke="#A9BCB3" stroke-width="5" stroke-linecap="round"/>
+  <path d="M 597 374 Q 571 421 618 461" fill="none" stroke="#78938D" stroke-width="1.8"/>
+  <!-- Chain, chainring and a horizontal platform below each moving foot. -->
+  <path d="M 280 557 L 454 529 C 492 525 496 582 458 582 L 280 583 C 262 583 262 558 280 557 Z" fill="none" stroke="#78918A" stroke-width="2.2"/>
+  <circle cx="457" cy="555" r="25" fill="#EAE9DC" stroke="#183B4B" stroke-width="3"/>
+  <circle cx="457" cy="555" r="18" fill="none" stroke="#8CA29A" stroke-width="1.7"/>
+  <path d="M 422 555 L 457 555 L 492 555" fill="none" stroke="#183B4B" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="457" cy="555" r="5" fill="#D68048" stroke="#183B4B" stroke-width="2"/>
+  <g id="ps-near-leg"><path d="M 439 417 L 526.35 456.83 L 492 555" fill="none" stroke="#D68048" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(492 555)"><path d="M -9 -3 Q -5 -9 1 -8 L 23 -2 L 17 2 L 29 6 L 14 7 L 3 5 L -9 6 Z" fill="#D68048" stroke="#183B4B" stroke-width="2.3" stroke-linejoin="round"/>
+      <path d="M 2 -3 L 20 1 M 3 1 L 19 5" fill="none" stroke="#183B4B" stroke-width="1.2" opacity=".65"/>
+      <path d="M -12 9 H 24" stroke="#183B4B" stroke-width="5" stroke-linecap="round"/></g></g>
+  <!-- Tail, body and long S-shaped neck. Body covers the hip attachment. -->
+  <path d="M 349 330 L 296 325 L 313 346 L 298 353 L 335 371 L 370 360 Z" fill="#FFFCF3" stroke="#183B4B" stroke-width="3.4" stroke-linejoin="round"/>
+  <path d="M 337 325 C 351 299 386 284 425 288 C 474 286 517 308 536 343 C 553 373 529 407 497 418 C 469 429 438 429 411 420 C 376 409 366 386 348 369 C 330 353 323 343 337 325 Z" fill="#FFFCF3" stroke="#183B4B" stroke-width="4"/>
+  <path d="M 350 354 C 375 390 407 412 452 413 C 486 414 513 403 529 385 C 514 411 489 423 455 425 C 416 428 380 409 365 384 Z" fill="#E5ECE7"/>
+  <path d="M 476 326 C 491 297 498 271 490 245 C 481 221 490 192 507 173 C 520 155 542 152 560 161 C 581 169 589 184 584 198 C 580 215 561 225 553 240 C 544 256 549 274 560 290 C 576 314 566 340 543 359 L 518 377 C 532 354 523 329 507 318 Z" fill="#FFFCF3" stroke="#183B4B" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M 504 316 C 517 291 520 278 515 257 C 508 236 511 222 523 213" fill="none" stroke="#CDDAD3" stroke-width="8" stroke-linecap="round"/>
+  <!-- The lower bill is a broad pelican pouch, distinct from the upper bill. -->
+  <path d="M 574 202 L 757 214 Q 720 237 677 248 Q 613 267 571 222 Z" fill="#E6A25E" stroke="#183B4B" stroke-width="3.2" stroke-linejoin="round"/>
+  <path d="M 585 214 Q 660 239 732 221" fill="none" stroke="#F5C784" stroke-width="4" stroke-linecap="round"/>
+  <path d="M 572 184 L 760 201 Q 778 205 762 216 L 574 209 Z" fill="#E7AE60" stroke="#183B4B" stroke-width="3.3" stroke-linejoin="round"/>
+  <path d="M 590 190 L 751 204" stroke="#F8D8A0" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M 757 203 Q 769 209 761 216" fill="none" stroke="#183B4B" stroke-width="2.4" stroke-linecap="round"/>
+  <ellipse cx="557" cy="183" rx="11" ry="8" fill="#EFD8A2"/>
+  <circle cx="558" cy="182" r="4.5" fill="#183B4B"/>
+  <circle cx="559.2" cy="180.9" r="1.1" fill="white"/>
+  <path d="M 524 163 L 518 151 M 536 158 L 536 147 M 547 158 L 553 149" fill="none" stroke="#183B4B" stroke-width="2.3" stroke-linecap="round"/>
+  <!-- The wing forms a gentle reach to the handlebar, not a floating hand. -->
+  <path d="M 380 324 C 413 306 448 309 476 333 C 502 352 553 367 600 372 L 639 363 Q 651 369 641 380 L 602 389 C 553 385 505 378 462 365 C 424 353 400 341 380 324 Z" fill="#FFFCF3" stroke="#183B4B" stroke-width="3.5" stroke-linejoin="round"/>
+  <path d="M 395 326 C 433 335 459 354 499 365 M 424 327 C 459 340 484 358 523 369 M 606 379 L 636 371" fill="none" stroke="#A8BBB1" stroke-width="2" stroke-linecap="round"/>
+  <path d="M 391 371 Q 414 389 442 391 M 402 381 Q 427 400 457 401" fill="none" stroke="#BCCBC1" stroke-width="1.8" stroke-linecap="round"/>
+</svg>
