@@ -1,11 +1,10 @@
-"""Original sunset-funk loop, composed and synthesised from scratch in NumPy.
+"""Render Sunset Pedal, an original jazz-funk loop with acoustic-style piano.
 
-No recordings, samples, pretrained music generator or borrowed song material.
-The composition and synthesis code were developed with Codex (OpenAI).
+All instruments are synthesised from oscillators and generated noise in NumPy.
+Composition and sound design were developed with Codex (OpenAI).
 
-Install numpy and imageio-ffmpeg, then run this file with Python.
-Output defaults to ./sunset-funk-output; change it with --output-dir.
-This portable copy changes only output-path setup from the production script.
+Install numpy and, for MP3 encoding, imageio-ffmpeg. Run this file with Python.
+Output defaults to ./sunset-jazz-funk-output. Set --output-dir to override it.
 """
 from pathlib import Path
 import argparse
@@ -15,27 +14,27 @@ import math
 import os
 import platform
 import subprocess
-import sys
 import wave
 
 import numpy as np
 
-parser = argparse.ArgumentParser(description="Render the original Sunset Pedal instrumental.")
-parser.add_argument("--output-dir", type=Path, default=Path.cwd() / "sunset-funk-output")
-QUESTION = parser.parse_args().output_dir.resolve()
-AUDIO = QUESTION / "audio"
-ASSETS = QUESTION / "site" / "assets"
+parser = argparse.ArgumentParser(description="Render Sunset Pedal, an original jazz-funk instrumental.")
+parser.add_argument("--output-dir", type=Path, default=Path.cwd() / "sunset-jazz-funk-output")
+OUTPUT = parser.parse_args().output_dir.resolve()
+AUDIO = OUTPUT / "audio"
+ASSETS = OUTPUT / "site" / "assets"
 FS = 44100
 BPM = 104
 BARS = 16
 BEAT = 60 / BPM
 SECONDS = BARS * 4 * BEAT
 N = round(SECONDS * FS)
-SEED = 20261209
+SEED = 1041609
 rng = np.random.default_rng(SEED)
 buses = {name: np.zeros((N, 2), dtype=np.float64)
-         for name in ("drums", "bass", "keys", "clav", "melody")}
+         for name in ("drums", "bass", "piano", "clav")}
 events = []
+piano_events = []
 
 
 def midi(note):
@@ -131,13 +130,31 @@ def bass(note, duration, pop=False):
     return signal * env
 
 
-def electric_piano(note, duration=1.35):
-    t, env = smooth_env(duration, attack=0.006, release=0.12, decay=3.4)
-    f = midi(note)
-    modulation = 1.45 * np.sin(2 * math.pi * f * 2.003 * t) * np.exp(-t * 7)
-    body = np.sin(2 * math.pi * f * t + modulation)
-    tine = np.sin(2 * math.pi * f * 3.997 * t) * np.exp(-t * 9)
-    return (body * 0.72 + tine * 0.15) * env
+def acoustic_piano(note, hold_seconds, velocity):
+    """Model a felt hammer, slightly stiff strings and a damped release."""
+    release_seconds = 0.19
+    t = np.arange(round((hold_seconds + release_seconds) * FS)) / FS
+    fundamental = midi(note)
+    signal = np.zeros_like(t)
+    stiffness = 0.00022 * 2 ** ((note - 60) / 35)
+    for harmonic in range(1, 13):
+        partial = fundamental * harmonic * math.sqrt(1 + stiffness * harmonic ** 2)
+        if partial > 11500:
+            break
+        phase = 2 * math.pi * partial * t
+        # A soft strike excites few upper partials. The upper strings decay faster.
+        amplitude = harmonic ** (-1.11) * math.exp(-(1.19 - 0.87 * velocity) * (harmonic - 1) / 3)
+        weight = (1.0, 0.82, 1.15, 0.75, 0.52)[(harmonic - 1) % 5]
+        decay = np.exp(-t * (1.35 + harmonic ** 1.31 * 1.24))
+        unison = (np.sin(phase + 0.14 * harmonic)
+                  + 0.30 * np.sin(phase * 1.00105 + 0.32)
+                  + 0.22 * np.sin(phase * 0.99891 - 0.47))
+        signal += amplitude * weight * decay * unison / 1.52
+    hammer = tone_filter(rng.normal(0, 1, len(t)), 1200, 5300)
+    hammer *= 0.085 * velocity * np.exp(-t / 0.0045)
+    attack = np.sin(np.minimum(t / 0.0038, 1) * math.pi / 2) ** 2
+    damper = np.cos(np.clip((t - hold_seconds) / release_seconds, 0, 1) * math.pi / 2) ** 2
+    return (signal + hammer) * attack * damper
 
 
 def muted_clav(note):
@@ -149,94 +166,113 @@ def muted_clav(note):
     return np.tanh(signal * 1.4) * env
 
 
-def soft_lead(note, duration):
-    t, env = smooth_env(duration, attack=0.015, release=0.065, decay=1.6)
-    f = midi(note)
-    vibrato = 0.006 * np.sin(2 * math.pi * 4.7 * t) * np.minimum(t / 0.1, 1)
-    # Frequency variation is integrated to keep the phase smooth.
-    phase = 2 * math.pi * np.cumsum(f * (1 + vibrato)) / FS
-    return (np.sin(phase) + 0.15 * np.sin(phase * 2) + 0.045 * np.sin(phase * 3)) * env
-
-
 def sixteenth(bar, step, human=0):
     # Mild sixteenth-note swing; deterministic millisecond humanisation.
-    return bar * 4 + step / 4 + (0.026 if step % 2 else 0) + human
+    return bar * 4 + step / 4 + (0.030 if step % 2 else 0) + human
+
+
+def play_piano(bar, step, notes, hold_beats, level, voice):
+    for index, note in enumerate(notes):
+        position = sixteenth(bar, step, 0.005 + 0.010 * index + rng.uniform(-0.002, 0.002))
+        velocity = level * rng.uniform(0.91, 1.07)
+        pan = float(np.clip((note - 63) * 0.022 + 0.05, -0.35, 0.35))
+        place("piano", acoustic_piano(note, hold_beats * BEAT, velocity), position,
+              velocity * 0.20, pan)
+        piano_events.append({"bar": bar + 1, "step": step, "midi_note": note, "role": voice})
 
 
 kick_sound = kick()
 snare_sound, ghost_sound, clap_sound = snare(), snare(True), clap()
 closed_hat, open_hat = hat(), hat(True)
+# One bar per chord. The piano omits roots that the bass already plays.
+# The bass interval is normally a fifth, except in the half-diminished bar.
 chords = [
-    {"name": "Dm9", "root": 38, "seventh": 10, "notes": [53, 57, 60, 64]},
-    {"name": "G13", "root": 31, "seventh": 10, "notes": [53, 57, 59, 64]},
-    {"name": "Fmaj9", "root": 29, "seventh": 11, "notes": [57, 60, 64, 67]},
-    {"name": "A9sus4", "root": 33, "seventh": 10, "notes": [55, 59, 62, 64]},
+    ("Dm9",     38, 7, 10, (53, 60, 64, 69)),
+    ("Dm11",    38, 7, 10, (53, 60, 64, 67)),
+    ("G13sus4", 31, 7, 10, (53, 60, 64, 69)),
+    ("G13",     31, 7, 10, (53, 59, 64, 69)),
+    ("Cmaj9",   36, 7, 11, (52, 59, 62, 67)),
+    ("Fmaj9",   41, 7, 11, (57, 64, 67, 72)),
+    ("Bm7b5",   35, 6, 10, (53, 57, 62, 65)),
+    ("E7#9",    40, 7, 10, (56, 62, 67, 71)),
+    ("Am9",     33, 7, 10, (55, 59, 60, 64)),
+    ("Dm11",    38, 7, 10, (53, 60, 64, 67)),
+    ("G13",     31, 7, 10, (53, 59, 64, 69)),
+    ("Cmaj9",   36, 7, 11, (52, 59, 62, 67)),
+    ("Fmaj9",   41, 7, 11, (57, 60, 64, 67)),
+    ("Em11",    40, 7, 10, (55, 62, 66, 69)),
+    ("A13sus4", 33, 7, 10, (55, 62, 66, 71)),
+    ("A7#9",    33, 7, 10, (55, 61, 64, 72)),
 ]
 
-for bar in range(BARS):
-    chord = chords[(bar // 2) % 4]
-    root = chord["root"]
-    kick_steps = [0, 6, 8, 11] if bar % 2 == 0 else [0, 5, 8, 14]
-    if bar in (7, 15):
-        kick_steps = [0, 6, 8, 14]
+fills = {
+    3: ((10, 76, 0.40), (13, 74, 0.28), (15, 71, 0.17)),
+    7: ((8, 71, 0.36), (10, 74, 0.26), (13, 76, 0.48)),
+    11: ((11, 74, 0.32), (13, 76, 0.29), (15, 79, 0.19)),
+    15: ((9, 76, 0.36), (12, 72, 0.30), (14, 73, 0.40)),
+}
+
+for bar, (_, root, fifth, seventh, voicing) in enumerate(chords):
+    kick_steps = (0, 6, 8, 11) if bar % 2 == 0 else (0, 5, 8, 14)
+    if bar in (3, 7, 11, 15):
+        kick_steps = (0, 6, 10, 14)
     for step in kick_steps:
         place("drums", kick_sound, sixteenth(bar, step), 0.79 if step in (0, 8) else 0.60)
     for step in (4, 12):
-        place("drums", snare_sound, sixteenth(bar, step, 0.009), 0.61)
-        place("drums", clap_sound, sixteenth(bar, step, 0.017), 0.22, 0.08)
+        place("drums", snare_sound, sixteenth(bar, step, 0.009), 0.59 if step == 4 else 0.64)
+        if bar in (7, 11, 15):
+            place("drums", clap_sound, sixteenth(bar, step, 0.015), 0.14, 0.08)
     ghost_steps = [3, 10] if bar % 2 == 0 else [7, 15]
     if bar in (7, 15):
         ghost_steps = [3, 10, 14, 15]
     for step in ghost_steps:
         place("drums", ghost_sound, sixteenth(bar, step, 0.008), 0.12, -0.04)
     for step in range(16):
-        is_open = step == 14 and bar % 4 == 3
-        velocity = (0.19 if step % 2 == 0 else 0.115) * rng.uniform(0.87, 1.09)
+        is_open = step == 14 and bar % 4 in (1, 3)
+        accent = (0.12, 0.054, 0.166, 0.073)[step % 4]
+        velocity = accent * rng.uniform(0.82, 1.14)
         place("drums", open_hat if is_open else closed_hat,
               sixteenth(bar, step, rng.uniform(-0.002, 0.002)), velocity, -0.23)
 
     # Original syncopated bass figures; occasional octave pops and muted pickups.
-    pattern = [(0, 0, .57, .53), (3, 12, .20, .30), (5, 0, .29, .42),
-               (6, 7, .24, .34), (8, 0, .44, .51), (10, 12, .21, .36),
-               (13, chord["seventh"], .20, .30), (14, 12, .23, .39)]
+    pattern = [(0, 0, .62, .56), (3, 12, .22, .32), (5, 0, .29, .44),
+               (6, fifth, .32, .38), (8, 0, .42, .51), (10, 12, .31, .36),
+               (13, seventh, .21, .31), (14, 12, .31, .36)]
     if bar % 2:
-        pattern = [(0, 0, .52, .53), (2, 0, .18, .25), (5, 7, .24, .34),
-                   (7, 12, .20, .36), (8, 0, .43, .50), (11, chord["seventh"], .18, .30),
-                   (14, 7, .23, .32), (15, 12, .18, .29)]
+        pattern = [(0, 0, .52, .53), (2, 0, .18, .25), (5, fifth, .24, .34),
+                   (7, 12, .20, .36), (8, 0, .48, .51), (11, seventh, .21, .32),
+                   (13, fifth, .28, .33)]
+    next_root = chords[(bar + 1) % BARS][1]
+    if next_root != root:
+        # A soft chromatic pickup resolves to the next harmony.
+        pickup = next_root + (1 if bar % 2 else -1) - root
+        pattern.append((15, pickup, .16, .24))
     for step, interval, length_beats, level in pattern:
         place("bass", bass(root + interval, length_beats * BEAT + .03, pop=interval == 12),
               sixteenth(bar, step, 0.004), level)
         events.append({"bar": bar + 1, "step": step, "midi_note": root + interval})
 
-    for beat_offset, level in ((0.0, 0.083), (2.5, 0.057)):
-        for index, note in enumerate(chord["notes"]):
-            place("keys", electric_piano(note), bar * 4 + beat_offset + index * .007,
-                  level, (index - 1.5) * .17)
-    # Bright but short offbeat chord scratches, leaving room for the bass.
-    for step in (2, 6, 10, 14):
-        if (bar + step) % 5 == 0:
-            continue
-        for index, note in enumerate(chord["notes"][1:]):
-            place("clav", muted_clav(note + 12), sixteenth(bar, step, index * .006),
-                  0.078 if step in (6, 14) else 0.063, .36 if bar % 2 else -.34)
-
-    if bar in (3, 11):
-        motif = [(1.75, 74, .35), (2.5, 72, .36), (3.25, 69, .45)]
-    elif bar in (7, 15):
-        motif = [(1.5, 71, .32), (2.25, 69, .35), (3.0, 67, .3), (3.5, 64, .42)]
+    # The piano leaves beat one to the bass on most bars. Replies use just the
+    # upper voices, while the miniature phrases appear only at section endings.
+    if bar in (0, 4, 8, 12):
+        play_piano(bar, 0, voicing, 1.05, .47, "opening voicing")
     else:
-        motif = []
-    for offset, note, length in motif:
-        place("melody", soft_lead(note, length * BEAT + .09), bar * 4 + offset,
-              .105, .15)
+        play_piano(bar, 2 if bar % 2 == 0 else 3, voicing, .77, .43, "offbeat voicing")
+    if bar not in fills:
+        play_piano(bar, 10 if bar % 2 == 0 else 11, voicing[1:], .55, .35, "short reply")
+    for step, note, hold in fills.get(bar, ()):
+        play_piano(bar, step, (note,), hold, .54, "fill")
+    # A narrow clav accent outlines the backbeat without competing with the piano.
+    if bar % 2 == 0:
+        for step in (6, 14):
+            place("clav", muted_clav(voicing[-2] + 12), sixteenth(bar, step, 0.004),
+                  .052, -0.33)
 
-# A small circular room and cross-channel echo, not a large wash over the groove.
-for name in ("keys", "clav", "melody"):
+# A small circular room and cross-channel reflections keep the loop continuous.
+for name in ("piano", "clav"):
     dry = buses[name].copy()
     buses[name] += np.roll(dry[:, ::-1], round(.037 * FS), axis=0) * .10
     buses[name] += np.roll(dry, round(.061 * FS), axis=0) * .075
-    if name == "melody":
-        buses[name] += np.roll(dry[:, ::-1], round(.75 * BEAT * FS), axis=0) * .18
 
 mix = sum(buses.values())
 # Circular high-pass/smooth high shelf preserve the loop and remove DC/rumble.
@@ -248,7 +284,7 @@ mix *= .88 / max(float(np.max(np.abs(mix))), 1e-9)
 pcm = np.rint(mix * 32767).astype('<i2')
 AUDIO.mkdir(parents=True, exist_ok=True)
 ASSETS.mkdir(parents=True, exist_ok=True)
-wav_path = AUDIO / "sunset-funk-master.wav"
+wav_path = AUDIO / "sunset-jazz-funk-master.wav"
 with wave.open(str(wav_path), "wb") as output:
     output.setnchannels(2)
     output.setsampwidth(2)
@@ -261,17 +297,20 @@ seam = float(np.max(np.abs(mix[0] - mix[-1])))
 step95 = float(np.percentile(np.abs(np.diff(mix, axis=0)), 95))
 record = {
     "title": "Sunset Pedal",
+    "style": "Jazz funk with light acoustic-style piano accompaniment",
     "date": "2026-12-09",
     "ai_tool": "Codex (OpenAI)",
     "underlying_model_version": None,
     "actual_method": "Original composition and code synthesis",
     "generation_note": "Written with Codex coding assistance; synthesised directly from mathematical oscillators, envelopes and generated noise in NumPy. No dedicated music-generation model or external recording was used.",
-    "creative_brief": "An original, relaxed instrumental funk loop for a sunset beach cycling scene, with syncopated bass, tight drums, mild sixteenth-note swing, short electric-piano/clav chords and a sparse original lead.",
+    "creative_brief": "A laid-back jazz-funk groove for a sunset ride. Syncopated bass and drums carry the pulse, with soft offbeat piano voicings and short answers at the end of each four-bar phrase.",
     "tempo_bpm": BPM,
     "meter": "4/4",
     "bars": BARS,
-    "chord_sequence": "Dm9 x2 bars, G13 x2, Fmaj9 x2, A9sus4 x2; repeat with rhythmic variations",
-    "instruments": ["additive plucked electric-bass synthesis", "synthesised kick/snare/clap/hi-hats", "FM electric piano", "muted additive clav", "soft synthesised lead"],
+    "chord_sequence": [name for name, *_ in chords],
+    "instruments": ["plucked electric-bass synthesis", "synthesised kick, snare, clap and hi-hat",
+                    "acoustic-style piano synthesised from slightly stiff and detuned string partials, a felt-hammer transient and a damped release",
+                    "muted clav accents"],
     "samples_or_recordings": "None; all sound generated by this source code",
     "vocals": False,
     "seed": SEED,
@@ -293,6 +332,7 @@ record = {
     },
     "bus_rms": {name: float(np.sqrt(np.mean(bus ** 2))) for name, bus in buses.items()},
     "bass_note_events": events,
+    "piano_note_events": piano_events,
 }
 
 # Optional MP3 encoding; the WAV master is also produced without this package.
@@ -301,11 +341,12 @@ try:
 except ImportError:
     record["mp3"] = {"status": "pending encoding"}
 else:
-    mp3_path = ASSETS / "sunset-funk.mp3"
+    mp3_path = ASSETS / "sunset-jazz-funk.mp3"
     command = [imageio_ffmpeg.get_ffmpeg_exe(), '-y', '-hide_banner', '-loglevel', 'error',
                '-i', str(wav_path), '-codec:a', 'libmp3lame', '-b:a', '160k',
                '-write_xing', '1', '-metadata', 'title=Sunset Pedal',
                '-metadata', 'artist=Zixuan.Wang / Codex-assisted composition',
+               '-metadata', 'genre=Jazz Funk',
                '-metadata', 'comment=Original composition and mathematical sound synthesis; no recordings or samples.',
                str(mp3_path)]
     options = {"capture_output": True, "text": True, "check": True}

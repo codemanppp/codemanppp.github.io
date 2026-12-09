@@ -71,7 +71,7 @@
     dock.classList.toggle("is-playing", playing);
     label.textContent = playing ? "Pause music" : "Play music";
     button.setAttribute("aria-label", label.textContent);
-    state.textContent = playing ? "Original funk · playing" : "Original funk · sound off";
+    state.textContent = playing ? "Jazz funk · playing" : "Jazz funk · sound off";
   }
   button.addEventListener("click", async () => {
     if (!audio.paused) {

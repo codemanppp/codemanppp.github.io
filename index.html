@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Zixuan.Wang's personal space for computer networks, distributed systems and creative experiments in code. A coastal ride, a small SVG study and an original soundtrack.">
-  <meta name="theme-color" content="#243c58">
+  <meta name="theme-color" content="#9b3826">
   <title>Zixuan.Wang — A little further, every day.</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
-  <script src="./script.js" defer></script>
+  <link rel="stylesheet" href="./styles.css?v=3">
+  <script src="./script.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -26,11 +26,11 @@
   <main id="main">
     <section class="hero" id="home" aria-labelledby="hero-title">
       <div class="scene" id="pelican-scene" aria-hidden="true">
-        <object class="scene-poster" id="pelican-poster" data="./assets/pelican-coast-static.svg" type="image/svg+xml" tabindex="-1">
-          <p>The coastal illustration is available as a <a href="./assets/pelican-coast-static.svg">static SVG</a>.</p>
+        <object class="scene-poster" id="pelican-poster" data="./assets/pelican-coast-static.svg?v=3" type="image/svg+xml" tabindex="-1">
+          <p>The coastal illustration is available as a <a href="./assets/pelican-coast-static.svg?v=3">static SVG</a>.</p>
         </object>
-        <object class="scene-animation" id="pelican-player" data="./assets/pelican-coast-sunset.svg" type="image/svg+xml" tabindex="-1">
-          <p>The coastal illustration is available as a <a href="./assets/pelican-coast-static.svg">static SVG</a>.</p>
+        <object class="scene-animation" id="pelican-player" data="./assets/pelican-coast-sunset.svg?v=3" type="image/svg+xml" tabindex="-1">
+          <p>The coastal illustration is available as a <a href="./assets/pelican-coast-static.svg?v=3">static SVG</a>.</p>
         </object>
       </div>
       <div class="hero-shade" aria-hidden="true"></div>
@@ -42,7 +42,7 @@
         <a class="hero-link" href="#about">A little about me</a>
       </div>
       <div class="scene-caption">
-        <p>Golden hour. Two wheels. One curious pelican.</p>
+        <p>Last light along the coast.</p>
         <button class="motion-button" id="motion-toggle" type="button" hidden>Pause scene</button>
       </div>
       <p class="sr-only" id="motion-status" aria-live="polite"></p>
@@ -113,16 +113,16 @@
             <p>The first SVG is preserved from a prompt-only exercise. The coastal scene was developed separately with a fuller brief for the beach, sunset and continuous pedalling.</p>
             <div class="project-links">
               <a href="./assets/pelican-test.svg" target="_blank" rel="noopener noreferrer">View first SVG</a>
-              <a href="./assets/pelican-coast-sunset.svg" target="_blank" rel="noopener noreferrer">Open coastal scene</a>
+              <a href="./assets/pelican-coast-sunset.svg?v=3" target="_blank" rel="noopener noreferrer">Open coastal scene</a>
             </div>
           </article>
           <article class="studio-project">
-            <div class="project-topline"><span>Music / Code composition</span><span>104 BPM · 16 bars</span></div>
+            <div class="project-topline"><span>Music / Jazz funk</span><span>104 BPM · 16 bars</span></div>
             <h3>Sunset Pedal.</h3>
-            <p>An original 104 BPM, 16-bar instrumental, composed and synthesised in code with Codex assistance. All instruments are synthesised; the track uses no song samples, vocals or dedicated music-generation model.</p>
+            <p>A relaxed jazz funk loop with syncopated bass and drums. Soft acoustic-style piano chords and a few short fills sit behind the groove. Composed and synthesised in Python with Codex.</p>
             <div class="project-links">
-              <a href="./assets/sunset-funk.mp3" download="sunset-funk.mp3">Download MP3</a>
-              <a href="./assets/sunset-funk-composition.json" target="_blank" rel="noopener noreferrer">Composition record</a>
+              <a href="./assets/sunset-funk.mp3?v=3" download="sunset-pedal-jazz-funk.mp3">Download MP3</a>
+              <a href="./assets/sunset-funk-composition.json?v=3" target="_blank" rel="noopener noreferrer">Composition record</a>
             </div>
           </article>
         </div>
@@ -133,18 +133,18 @@
               <h3>The first SVG prompt</h3>
               <p>Generate an SVG of a pelican riding a bicycle. Respond only with the complete SVG markup, without Markdown fences or commentary.</p>
               <p>Codex (OpenAI) assisted with code authoring and iteration. The first returned sample is kept separately from the designed website scene.</p>
-              <a href="./assets/ai-process.json" download="ai-process.json">Prompt &amp; process record</a>
+              <a href="./assets/ai-process.json?v=3" download="ai-process.json">Prompt &amp; process record</a>
             </div>
             <div>
               <h3>The coastal design brief</h3>
-              <p>A golden sunset over the sea, a sandy beach and a light coastal cycle path. Keep the pelican seated on the bicycle, its feet following the pedals, with a calm, readable space for the introduction.</p>
-              <a href="./assets/pelican-coast-static.svg" download="pelican-coast-static.svg">Static coastal SVG</a>
+              <p>A fiery red sunset, warm light across the sand, and a pelican pedalling along the coastal path. The composition keeps the sea and sunset in view behind the introduction.</p>
+              <a href="./assets/pelican-coast-static.svg?v=3" download="pelican-coast-static.svg">Static coastal SVG</a>
             </div>
             <div>
               <h3>The music method</h3>
-              <p>An original score is represented in code and rendered to MP3. The Python source and composition record document the musical structure and synthesis method.</p>
-              <a href="./assets/generate-sunset-funk.py" download="generate-sunset-funk.py">Music source code</a>
-              <a href="./assets/sunset-funk-composition.json" download="sunset-funk-composition.json">Composition notes</a>
+              <p>The Python score combines extended jazz chords with a funk rhythm section. The source and composition notes show how the piano and the other instruments were synthesised.</p>
+              <a href="./assets/generate-sunset-funk.py?v=3" download="generate-sunset-jazz-funk.py">Music source code</a>
+              <a href="./assets/sunset-funk-composition.json?v=3" download="sunset-funk-composition.json">Composition notes</a>
             </div>
           </div>
         </details>
@@ -164,7 +164,7 @@
 
   <aside class="music-dock" aria-label="Background music player">
     <div class="record-disc" aria-hidden="true"><span></span></div>
-    <div class="track-info"><p>Sunset Pedal</p><span id="music-state">Press play to listen</span></div>
+    <div class="track-info"><p>Sunset Pedal</p><span id="music-state">Jazz funk · sound off</span></div>
     <button class="music-toggle" id="music-toggle" type="button" aria-controls="background-music">
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path class="play-symbol" d="M8 4L21 12L8 20Z" fill="currentColor"/>
@@ -176,9 +176,9 @@
       <label for="music-volume">Volume</label>
       <input id="music-volume" type="range" min="0" max="100" value="30" step="1" aria-label="Music volume">
     </div>
-    <audio id="background-music" preload="none" loop src="./assets/sunset-funk.mp3"></audio>
+    <audio id="background-music" preload="none" loop src="./assets/sunset-funk.mp3?v=3"></audio>
     <p class="sr-only" id="music-status" aria-live="polite"></p>
-    <noscript><p><a href="./assets/sunset-funk.mp3">Listen to Sunset Pedal</a></p></noscript>
+    <noscript><p><a href="./assets/sunset-funk.mp3?v=3">Listen to Sunset Pedal</a></p></noscript>
   </aside>
 </body>
 </html>

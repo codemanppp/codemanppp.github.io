@@ -1,7 +1,7 @@
 {
-  "version": 2,
+  "version": 3,
   "created": "2026-12-09",
-  "title": "Pelican on a coastal path at sunset",
+  "title": "Pelican on a coastal path under a fiery sunset",
   "tool": "Codex (OpenAI), direct SVG code authoring; exact underlying model version unconfirmed",
   "process": "Website-directed scene redesign, using the original authored pelican/bicycle geometry with a new sea, beach, sunset and tracking-path composition. No image generation model, bitmap or outside artwork.",
   "preserved_v1_files": [
@@ -16,16 +16,21 @@
   },
   "scene": {
     "sun_desktop": [
-      1120,
-      390,
-      88
+      944,
+      475,
+      82
     ],
     "sun_mobile": [
       840,
       500,
-      63.36
+      59.04
     ],
-    "mobile_sun_description": "Setting half-disc visible above the sea horizon; sun and reflection shift together."
+    "mobile_sun_description": "A soft-edged coral half-disc meets the sea horizon. The sun and reflection share the same x coordinate at each breakpoint.",
+    "sun_max_width_1400": [
+      876,
+      477,
+      82
+    ]
   },
   "actor_layout": {
     "desktop": {
@@ -103,7 +108,10 @@
     "road_contacts": "Both centreline contact points and outer tyre bottoms remain strictly inside the coastal path at all three layouts.",
     "mobile_crops": "Stacked actor safely inside centred320x920,390x920,800x1000 and1000x1000 crops.",
     "foot_crank_alignment": "65 motion samples per side; each leg endpoint equals the foot/platform translation and the corresponding crank endpoint; cycle closure exact at formatted coordinates.",
-    "static_animation_elements": 0
+    "static_animation_elements": 0,
+    "lighting_revision": "Both SVGs parse as XML and have identical gradient definitions. Camera and rider attributes, rider elements, and all SVG animation elements are unchanged from the earlier files."
   },
-  "layout_revision": "After browser QA: medium actor moved right/down and scaled to.6; stacked/mobile actor breakpoint expanded from700 to1000px to avoid copy overlap at800x1000."
+  "layout_revision": "After browser QA: medium actor moved right/down and scaled to.6; stacked/mobile actor breakpoint expanded from700 to1000px to avoid copy overlap at800x1000.",
+  "lighting_revision": "The sunset palette follows the user’s request for a fiery red sunset. Scarlet and orange colour the visible sky; the warm sun lights the blue-green sea and golden sand. The SVG geometry, responsive reframing and cycling motion carry over from version 2.",
+  "sun_revision": "The sun was moved down toward the sea horizon and softened using a simple coral-orange gradient and subtle edge fade. The disc is unbanded. Background clouds sit behind the sun. Sunset and reflected light use aligned positions across breakpoints."
 }

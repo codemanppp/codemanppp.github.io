@@ -4,7 +4,7 @@
   "ai_tool": "Codex (OpenAI)",
   "model_version": null,
   "model_version_note": "Exact underlying model version was not independently recorded; no model ranking or numerical benchmark score is claimed.",
-  "workflow": "A first prompt-only SVG was preserved. A separately directed illustration evolved into a complete coastal sunset scene. Original instrumental funk was composed and synthesised using Codex-assisted Python code.",
+  "workflow": "A first prompt-only SVG was preserved. The independently directed coastal illustration was revised into a fiery sunset. Sunset Pedal was rearranged as jazz funk and synthesised in Python with Codex.",
   "classic_sample": {
     "file": "pelican-test.svg",
     "prompt": "Generate an SVG of a pelican riding a bicycle. Respond only with the complete SVG markup, without Markdown fences or commentary.",
@@ -13,9 +13,9 @@
   "website_design": {
     "static_file": "pelican-coast-static.svg",
     "animated_file": "pelican-coast-sunset.svg",
-    "brief_summary": "Sunshine, a sandy beach, a setting sun and a pelican cycling along a coastal path. Responsive tracking-shot composition with coordinated pedals, moving road markers and gentle waves.",
+    "brief_summary": "A low, soft-edged orange-red sun partly hidden by the sea, a scarlet sky, sunlit sand and a pelican cycling beside teal water. Gold reflections follow the sun across responsive compositions.",
     "details": "pelican-coast-provenance.json",
-    "validation": "Responsive layouts visually inspected at320,390,800,1024 and1440px. Scene pause confirmed with two byte-identical screenshots at a stable viewport; resumed scene changed pixels. Audio visitor-started playback and pause verified. Reduced-motion and controller error cases tested through a Node VM/mock harness."
+    "validation": "The revised palette was inspected in an offline static rendering. The responsive transforms and animation geometry were preserved. Ten controller tests passed with the revised page and playback labels."
   },
   "artifacts": [
     {
@@ -35,18 +35,18 @@
     },
     {
       "file": "pelican-coast-static.svg",
-      "bytes": 20238,
-      "sha256": "66a0b240ba1b402d414447d47ba7080e3dd42d5e6673f2a85fae2a730e428d6d"
+      "bytes": 21371,
+      "sha256": "af08efe664a32a25cfcfd3ec451c39dcdbad921e97ce1d1224f4d4979be91c44"
     },
     {
       "file": "pelican-coast-sunset.svg",
-      "bytes": 37614,
-      "sha256": "8a4f3a5fdfaa9bedeef68b41f2b3d973c1e06e7daf6f4eb6f6c2ad98a79c5eff"
+      "bytes": 38743,
+      "sha256": "f573cec375e7cf54c7be5e54da09f016664019ea529b2fdd549c3ee045dc5437"
     },
     {
       "file": "sunset-funk.mp3",
-      "bytes": 740007,
-      "sha256": "feefce9bb145f8fcb6eb84e54d5b8a7501b5191ee5e879ece0931eaa286277a0"
+      "bytes": 740028,
+      "sha256": "0ed0d7c8c06d50ee321371b900c33cb16e7292aa1b3858a77b85fa3df8137514"
     }
   ],
   "reference": "https://simonwillison.net/2025/Jun/6/six-months-in-llms/",
@@ -66,6 +66,8 @@
     "record": "sunset-funk-composition.json",
     "source": "generate-sunset-funk.py",
     "playback": "Visitor-initiated only; independent volume and pause controls.",
-    "source_note": "The public script uses an explicit --output-dir (default ./sunset-funk-output). The composition and synthesis reproduce the production WAV byte for byte."
+    "source_note": "The public source exposes --output-dir and generates audio/sunset-jazz-funk-master.wav and site/assets/sunset-jazz-funk.mp3. The website serves those same MP3 bytes under its existing asset path.",
+    "genre": "Jazz funk",
+    "arrangement": "Syncopated bass and drums, extended jazz harmonies and restrained acoustic-style piano chord voicings and fills."
   }
 }
